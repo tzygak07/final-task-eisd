@@ -204,11 +204,8 @@ NEXT_PUBLIC_API_URL=https://your-backend.railway.app
 
 | Field    | Info                           |
 |----------|--------------------------------|
-| Nama     | _(Nama Mahasiswa)_             |
-| NIM      | _(NIM)_                        |
-| Mata Kuliah | EISD – Fullstack Development|
-| Dosen    | _(Nama Dosen)_                 |
+| Nama     | Farrel Raza Sigak Amrullah     |
+| NIM      | 103012530052                   |
+|         EISD – Fullstack Development      |
 
 ---
-
-*Dibuat dengan ♥ menggunakan Next.js + Express.js*
