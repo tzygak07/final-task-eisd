@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📝 Todo List App – Fullstack Next.js + Express.js
 
-## Getting Started
+> Tugas Akhir EISD | Fullstack Web Development
 
-First, run the development server:
+## 📌 Deskripsi Singkat
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Aplikasi **To-Do List** fullstack yang dibangun menggunakan **Next.js** sebagai Frontend dan **Express.js** sebagai Backend REST API. Keduanya berada dalam **satu repository GitHub**, terkoneksi melalui **Fetch API** dengan format data **JSON**.
+
+---
+
+## 🏗️ Arsitektur Aplikasi
+
+```
+┌─────────────────────────────────────────────┐
+│              Browser (User)                 │
+│                                             │
+│  Next.js Frontend (localhost:3000)          │
+│  ┌─────────────────────────────────────┐    │
+│  │  app/page.tsx                       │    │
+│  │  ├── GET /api/todos → fetch todos   │    │
+│  │  └── POST /api/todos → add todo     │    │
+│  └──────────────┬──────────────────────┘    │
+│                 │ Fetch API (HTTP/JSON)      │
+└─────────────────│───────────────────────────┘
+                  │
+┌─────────────────▼───────────────────────────┐
+│  Express.js Backend (localhost:5000)         │
+│  ┌─────────────────────────────────────┐    │
+│  │  routes/todos.js                    │    │
+│  │  ├── GET  /api/todos → array todos  │    │
+│  │  └── POST /api/todos → push & return│    │
+│  └──────────────┬──────────────────────┘    │
+│                 │ In-Memory Array            │
+│              [ { id, title, ... } ]         │
+└─────────────────────────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Layer      | Teknologi              | Versi  |
+|------------|------------------------|--------|
+| Frontend   | Next.js (App Router)   | 16.x   |
+| UI Styling | Tailwind CSS           | v4     |
+| Backend    | Express.js             | 4.x    |
+| Runtime    | Node.js                | ≥18    |
+| API Format | REST API + JSON        | -      |
+| Koneksi    | Fetch API (browser)    | -      |
+| Deployment | Vercel (FE) + Railway  | -      |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🗂️ Struktur Repository
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+/final-task-eisd
+│
+├── /frontend                 ← Next.js App
+│   ├── app/
+│   │   ├── components/
+│   │   │   ├── TodoForm.tsx  ← Form tambah todo (POST)
+│   │   │   └── TodoList.tsx  ← Daftar todo (GET)
+│   │   ├── globals.css       ← Design system
+│   │   ├── layout.tsx        ← Root layout
+│   │   └── page.tsx          ← Halaman utama
+│   ├── .env.local            ← URL backend (lokal)
+│   └── package.json
+│
+├── /backend                  ← Express.js API
+│   ├── routes/
+│   │   └── todos.js          ← Router GET & POST /api/todos
+│   ├── index.js              ← Entry point server
+│   └── package.json
+│
+├── README.md
+└── .gitignore
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🚀 Cara Menjalankan Secara Lokal
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prasyarat
+- Node.js v18 atau lebih baru
+- npm v8 atau lebih baru
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### 1️⃣ Clone Repository
+
+```bash
+git clone https://github.com/USERNAME/final-task-eisd.git
+cd final-task-eisd
+```
+
+---
+
+### 2️⃣ Jalankan Backend (Express.js)
+
+```bash
+# Masuk ke folder backend
+cd backend
+
+# Install dependencies
+npm install
+
+# Jalankan server (mode development dengan nodemon)
+npm run dev
+
+# Server berjalan di: http://localhost:5000
+```
+
+> Untuk production: `npm start`
+
+---
+
+### 3️⃣ Jalankan Frontend (Next.js)
+
+Buka terminal **baru**, lalu:
+
+```bash
+# Dari root folder
+cd frontend
+
+# Install dependencies
+npm install
+
+# Jalankan Next.js development server
+npm run dev
+
+# Buka di browser: http://localhost:3000
+```
+
+---
+
+### 🌐 Environment Variables Frontend
+
+Buat file `frontend/.env.local` (sudah tersedia):
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+Saat deploy ke **Vercel**, set environment variable:
+```
+NEXT_PUBLIC_API_URL=https://your-backend.railway.app
+```
+
+---
+
+## 📡 Contoh Response JSON API
+
+### GET /api/todos
+
+```json
+{
+  "success": true,
+  "count": 3,
+  "data": [
+    {
+      "id": "a1b2c3d4-...",
+      "title": "Belajar Next.js App Router",
+      "completed": false,
+      "createdAt": "2026-05-11T07:00:00.000Z"
+    }
+  ]
+}
+```
+
+### POST /api/todos
+
+**Request Body:**
+```json
+{ "title": "Buat presentasi tugas" }
+```
+
+**Response (201 Created):**
+```json
+{
+  "success": true,
+  "message": "Todo berhasil ditambahkan",
+  "data": {
+    "id": "x9y8z7w6-...",
+    "title": "Buat presentasi tugas",
+    "completed": false,
+    "createdAt": "2026-05-11T08:00:00.000Z"
+  }
+}
+```
+
+---
+
+## 🌐 Deployment
+
+| Layer    | Platform | URL                                      |
+|----------|----------|------------------------------------------|
+| Frontend | Vercel   | `https://final-task-eisd.vercel.app`     |
+| Backend  | Railway  | `https://final-task-eisd.railway.app`    |
+
+---
+
+## 👤 Informasi Mahasiswa
+
+| Field    | Info                           |
+|----------|--------------------------------|
+| Nama     | _(Nama Mahasiswa)_             |
+| NIM      | _(NIM)_                        |
+| Mata Kuliah | EISD – Fullstack Development|
+| Dosen    | _(Nama Dosen)_                 |
+
+---
+
+*Dibuat dengan ♥ menggunakan Next.js + Express.js*
